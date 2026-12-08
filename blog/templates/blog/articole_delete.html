@@ -1,0 +1,18 @@
+{% extends 'blog/../../../common/templates/common/../../common/templates/common/base.html' %}
+{% load static %}
+
+
+{% block content %}
+    <form method="post" action="{% url 'blog:articole_delete' pk=articole.id %}" >
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success" >حذف مقاله</button>
+    </form>
+
+
+
+
+
+
+
+{% endblock %}

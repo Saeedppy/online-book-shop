@@ -1,0 +1,226 @@
+{% extends "crm/base.html" %}
+{% load static %}
+{% load custom_filters %}
+
+
+
+{% block crm_content %}
+
+
+    <!--   فرم سرچ و فیلتر ها     -->
+
+<div class="container text-center" >
+    <div class="row" >
+        <div class="col-12" >
+
+        </div>
+    </div>
+    <div class="row g-3 "  >
+        <div class="col-md-3 card wid"  >
+            <div class="card-body " >
+                <button class="btn card-title button-color btn-outline-success my-3" data-bs-toggle="collapse" data-bs-target="#searchCustomers" data-bs-expanded="false" data-bs-controls="#searchCustomers" >
+                    جستجوی مشتری
+                </button>
+                <form method="get" class="row g-2 mb-4 collapse {% if request.GET %}show{% endif %}"  id="searchCustomers" >
+                    <div class="col-md-3" >
+                        <div class="filter-box" >
+                            <label>نام یا شماره تماس:</label>
+                            <input type="text" name="q" class="form-control" placeholder="جستجوی نام یا شماره ..." value="{{search_query}}" >
+                        </div>
+                    </div>
+                    <div class="col-md-3 d-inline" >
+                        <div class="filter-box" >
+                            <label>نوع مشتری :</label>
+                            <select name="is_vip" class="form-select" onchange="this.form.submit()" >
+                                <option value="" >همه مشتری ها</option>
+                                <option value="true" {% if request.GET.is_vip == 'true' %}selected{% endif %}  >  مشتری VIP</option>
+                                <option value="false" {% if request.GET.is_vip == 'false' %}selected{% endif %} > مشتری عادی</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2" >
+                        <div class="filter-box" >
+                            <input type="text" name="manba" class="form-control" placeholder="منبع جذب" value="{{acquisition_source}}" >
+                        </div>
+                    </div>
+                    <div class="col-md-2" >
+                        <div class="filter-box" >
+                            <input type="number" name="min_ltv" class="form-control" placeholder="حداقل LTV" value="{{request.GET.min_ltv}}" >
+                        </div>
+                    </div>
+                    <div class="col-md-2" >
+                        <div class="filter-box" >
+                            <input type="number" name="max_ltv" class="form-control" placeholder="حداکثر LTV" value="{{request.GET.max_ltv}}" >
+                        </div>
+                    </div>
+                    <div class="col-md-3" >
+                        <div class="filter-box" >
+                            <label>تگ مشتری :</label>
+                            <select name="tags" class="form-select" onchange="this.form.submit()" >
+                                <option value="" >همه مشتری ها</option>
+                                {% for tag in tags %}
+                                    <option value="{{tag.name}}"  {% if tag_filter == tag.name  %}selected{% endif %}    >{{ tag.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2" >
+                        <button type="submit" class="btn button-color btn-outline-success w-100" >اعمال </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+    <!--            نمایش نتیجه سرچ و فیلتر      -->
+<div class="table-responsive p-md-5" >
+    <table class="table table-hover table-bordered   ">
+      <thead>
+        <tr class="table-primary" >
+          <th scope="col">#</th>
+          <th scope="col">نام مشتری</th>
+          <th scope="col">شماره تماس </th>
+          <th scope="col">وضعیت</th>
+          <th scope="col">منبع جذب</th>
+          <th scope="col">LTV</th>
+          <th scope="col">تگ</th>
+          <th scope="col">عملیات</th>
+        </tr>
+      </thead>
+      <tbody >
+      {% for profile in page_obj %}
+        <tr class="table-info">
+          <th scope="row">{{forloop.counter0|add:page_obj.start_index}}</th>
+          <td>
+              <a href="{% url 'crm:customer_detail' profile.id %}" class="text-decoration-none fw-bold text-dark">
+                    {{profile.customer.user.get_full_name}}
+              </a>
+          </td>
+          <td  class="font-monospace" >
+              {% if profile.customer.user.mobile %}
+                  {{profile.customer.user.mobile}}
+              {% else %}
+                  <span dir="rtl">ثبت نشده!</span>
+              {% endif %}
+
+          </td>
+          <td>{% if profile.is_vip %}
+                <span class="badge text-bg-success p-3" >VIP</span>
+              {% else %}
+                <span class="badge text-bg-secondary p-3" >عادی</span>
+              {% endif %}
+          </td>
+          <td>
+              {% if profile.acquisition_source %}
+                  {{profile.acquisition_source}}
+              {% endif %}
+          </td>
+          <td class="text-end fw-bold">
+              {% if profile.lifetime_value %}
+                  <span class="text-success">{{ profile.lifetime_value|comma_separator }}</span>
+                  <small class="text-muted fs-6">تومان</small>
+              {% else %}
+                  <span class="text-muted">—</span>
+              {% endif %}
+          </td>
+
+
+          <th scope="row">
+                      <!-- نمایش تگ‌ها -->
+              <div class="tags">
+                  {% for tag in profile.tags.all %}
+                      <span class="tag">{{ tag.name }} </span>
+                  {% empty %}
+                      <span class="no-tags">بدون تگ</span>
+                  {% endfor %}
+              </div>
+          </th>
+          <th scope="row">
+              <a href="" >عملیات</a>
+          </th>
+        </tr>
+        {% empty %}
+          <!-- حالت خالی (وقتی هیچ نتیجه‌ای پیدا نشد) -->
+        <tr>
+            <td colspan="9" class="text-center py-5 text-muted">
+                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                هیچ مشتری‌ای با این فیلترها پیدا نشد!
+            </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+</div>
+
+
+
+
+    <!--        صفحه بندی برای سرچ و فیلترها-->
+    <nav aria-label="Page navigation example">
+
+        <ul class="pagination">
+        {% with request.GET.urlencode as query %}
+        {% if page_obj.has_previous %}
+
+            <li class="page-item" >
+                <a class="page-link" href="{% url 'crm:dashboard' %}?page=1&{{query}}" >صفحه اول</a>
+            </li>
+
+            <li class="page-item">
+
+            <a class="page-link" href="?page={{ page_obj.previous_page_number }}&{{query}}" aria-label="Previous">
+
+                <span aria-hidden="true">&laquo;</span>
+
+                <span class="sr-only">قبلی</span>
+
+            </a>
+
+            </li>
+
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+            {% if page_obj.number == num %}
+                <li class="page-item"><a class="page-link" href="?page=1${{query}}"><strong>{{num}} </strong></a></li>
+            {% else %}
+                <li class="page-item"><a class="page-link" href="?page={{num}}&{{query}}"><strong>{{num}}</strong></a></li>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+
+            <li class="page-item">
+                <a class="page-link" href="?page={{page_obj.next_page_number}}&{{query}}" aria-label="Next">
+                <span aria-hidden="true">&raquo;</span>
+                <span class="sr-only">بعدی</span>
+                </a>
+            </li>
+
+            <li class="page-item" >
+              <a class="page-link" href="?page={{page_obj.paginator.num_pages}}${{query}}" >صفحه آخر </a>
+            </li>
+
+        {% endif %}
+        {% endwith %}
+        </ul>
+    </nav>
+
+
+
+
+
+
+
+
+{% endblock %}
+
+
+
+
+
+

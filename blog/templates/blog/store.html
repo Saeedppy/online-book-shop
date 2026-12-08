@@ -1,0 +1,76 @@
+{% extends 'common/base.html' %}
+{% load static %}
+
+
+{% block content %}
+
+
+<section id="categories" class="padding-large pt-0 mb-200 mt-5" style="padding-bottom:100px">
+    <div class="container">
+        <div class="section-title overflow-hidden mb-4">
+        <h3 class="d-flex align-items-center">دسته بندی ها</h3>
+            </div>
+            <div class="row">
+            {% if categories %}
+                {% for category in categories %}
+                    <div class="col-md-4">
+                        <div class="card mb-4 border-0 rounded-3 position-relative">
+                            <a>
+                                <img src="{{ category.image.url }}" class="img-fluid rounded-3 category-img" alt="cart item" >
+                                <h6 class=" position-absolute bottom-0 bg-primary m-4 py-2 px-3 rounded-3"><a  href="{% url 'product_module:product_list'  category_slug=category.slug %}"
+                                    class="text-white">{{ category.name }}</a></h6>
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            </div>
+
+            <nav aria-label="Page navigation example" class="mt-5">
+                <ul class="pagination">  
+                    {% if categories.has_previous %}  
+                    <li class="page-item">  
+                    <a class="page-link" href="?page={{categores.previous_page_number}}" aria-label="Previous">  
+                        <span aria-hidden="true">&laquo;</span>  
+                        <span class="sr-only">قبلی</span>  
+                    </a>    </li>    {% endif %}  
+                    {% for num in categories.paginator.page_range %}  
+                        {% if categories.number == num %}  
+                            <li class="page-item">  
+                            <a  class="page-link active" ><strong>{{ num }}</strong></a>  
+                            </li>        {% else %}  
+                            <li class="page-item " >  
+                                <a class="page-link" href="?page={{ num }}">{{ num }}</a>  
+                            </li>        
+                        {% endif %}  
+                    {% endfor %}  
+                    {% if categories.has_next %}  
+                    <li class="page-item">  
+                        <a class="page-link" href="?page={{ categories.next_page_number }}" aria-label="Next">  
+                            <span aria-hidden="true">&raquo;</span>  
+                            <span class="sr-only">بعدی</span> 
+                        </a>
+                    </li>
+                    <li class="page-item">  
+                        <a class="page-link" href="?page={{ categories.paginator.num_pages }}">آخر</a>  
+                    </li>
+                    {% endif %}  
+                </ul>  
+            </nav>
+
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+{% endblock %}
+
+
+

@@ -1,0 +1,23 @@
+{% extends 'blog/../../../common/templates/common/../../common/templates/common/base.html' %}
+
+{% load static  %}
+
+{% block content %}
+
+    <h2>سفارش شما </h2>
+    <ul>
+        {% for order_item in order.cartitem_set.all %}
+        <li>{{ order_item.book.title }}*{{ order_item.quantity }}عدد</li>
+        {% endfor %}
+    </ul>
+    <p>{{ order.created_at }}تاریخ سفارش:   </p>
+    <p>وضعیت پرداخت:  {% if order.is_paid %} پرداخت شده {% else %}منتظر پرداخت {% endif  %}  </p>
+    <p> قیمت کل: {{ order.total_price }} تومان  </p>
+
+
+
+
+
+
+
+{% endblock %}

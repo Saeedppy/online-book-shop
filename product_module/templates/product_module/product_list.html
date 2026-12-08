@@ -1,0 +1,174 @@
+{% extends 'common/base.html' %}
+{% load static  %}
+
+{% block title %} لیست محصولات {% endblock %}
+
+{% block custome-header %}
+    <link rel="stylesheet"  type="text/css" href="{% static 'product_module/css/product_list.css' %}">
+{% endblock %}
+
+
+{% block content  %}
+
+  
+
+
+<div class="container text-center list-marg" >
+    <div class="row row-cols-1 row-cols-md-3 g-4 product-list "  >
+        
+        {% if products %}
+            {% for product in products %}
+                <div class="col col-lg-3 " >
+                    <div class="card h-100">
+                        <img class="card-img-top w-full rounded-medium inline-block" src="{{ product.image.url }}" width="240" height="240" style="object-fit: contain;" alt="#" >
+                        <div class="card-body" >
+                            <h5 class="card-title">{{ product.title }}</h5>
+                            <button class="btn card-title btn-info " type="button"  data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                                توضیحات
+                            </button>
+                            <div class="collapse" id="collapseExample">
+                                <p class="card card-text">
+                                    {{product.description}}
+                                </p>
+                                <small>{{ product.author }}-{{ product.published_date }}</small>
+
+                            </div>
+                            <div> {% include 'order_module/includes/add_to_cart.html' with products=products  %} </div>
+
+ 
+                            {#                <h2>سفارش شما </h2>#}
+{#            <a href="{% url 'blog:book_detail' slug=product.slug %}" > جزيیات کتاب </a>#}
+
+                        </div>
+                    </div>
+                </div>   
+            {% endfor %}
+        {% else %}
+            <P class="alert alert-warning" >کتابی در این دسته بندی وجود ندارد</p>
+        {% endif %}
+    </div>
+
+
+    <nav aria-label="Page navigation example">
+        <ul class="pagination">
+            {% if page_obj.has_previous %}
+            <li class="page-item" >
+                <a class="page-link" href="?page=1" >صفحه اول</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                    <span class="sr-only">قبلی</span>
+                </a>
+            </li>
+            {% endif %}
+                {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                    <li class="page-item"><a class="page-link" href="?page=1"><strong>{{num}} </strong></a></li>
+                {% else %}
+                    <li class="page-item"><a class="page-link" href="?page={{num}}"><strong>{{num}}</strong></a></li>
+                {% endif %}
+            {% endfor %}
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{page_obj.next_page_number}}" aria-label="Next">
+                        <span aria-hidden="true">&raquo;</span>
+                        <span class="sr-only">بعدی</span>
+                    </a>
+                </li>
+                <li class="page-item" >
+                    <a class="page-link" href="?page={{page_obj.paginator.num_pages}}" >صفحه آخر </a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+</div>
+
+
+
+
+
+
+{% endblock  %}
+
+
+
+
+
+
+
+
+
+{% comment %} {% if error %}
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+{%  endif %}
+
+<div id="download_book_result" >
+    {% for item in cart_item %}
+        {% if download_url %}
+            <p class="text-success">فایل آماده است! لطفاً روی دکمه زیر کلیک کنید:</p>
+            <a href="{{ download_url }}"  role="button" class="btn btn-primary">
+                دانلود / مشاهده کتاب
+            </a>
+            {{download_url}}
+        {% endif %}
+    {% endfor %}
+
+</div> {% endcomment %}
+
+
+{#    <!-- اسپینر لودینگ برای زیبایی -->#}
+{#<div id="loading-spinner" class="htmx-indicator d-none">#}
+{#    <div class="spinner-border text-primary" role="status">#}
+{#        <span class="visually-hidden">Loading...</span>#}
+{#    </div>#}
+{#</div>#}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{#    <p>ارسال مقاله از این طریق امکان پذیر است</p>#}
+{#    <a href="{% url 'blog:articole_create' %}" >جزییات ارسال مقاله</a>#}
+{##}
+{#{% for articole in articoles %}#}
+{#    <a href="{% url 'blog:articole_update' pk=articole.id %}" >آپدیت مقاله{{articole.title }}</a><br>#}
+{#    <a href="{% url 'blog:articole_delete' pk=articole.id %}" >حذف مقاله{{ articole.title }}</a>#}
+{##}
+{#{% endfor %}#}
+{##}
+{#{% for articole in articoles %}#}
+{##}
+{#    <a href="{% url 'blog:articole_delete' pk=articole.id %}" >حذف مقاله{{ articole.title }}</a>#}
+{##}
+{#{% endfor %}#}
+{##}
+
+
+{##}
+{#<h1>سبد خرید شما</h1>#}
+{##}
+{#{{ cart.created_at }}#}
+
+
+
+
+{% comment %} 
+{% block extra_js %}
+
+{% endblock %} {% endcomment %}

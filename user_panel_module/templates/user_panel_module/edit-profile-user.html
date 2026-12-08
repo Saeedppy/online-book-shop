@@ -1,0 +1,108 @@
+{% extends 'common/base.html' %}
+{% load static %}
+
+{% block title %} ویرایش پنل کاربری {% endblock %}
+
+
+{% block content %}
+
+
+
+
+
+<div class="container text-center margin-bottom" >
+    <div class="row" >
+        <div class="col-4" >
+            {% include 'user_panel_module/includes/user_panel_menu.html' %}
+        </div>
+        <div class="col-8 ">
+            <div class="card ">
+                {% if request.user.is_authenticated  %}
+                {% if request.user.avatar %}
+                    <img src="{{ request.user.avatar.url}}" style="width:200px;heigth:150px;" class="card-img-top" alt="تصویر وجود ندارد">
+                {% endif %}
+
+                <div class="card-body ">
+                    <form method="post" enctype="multipart/form-data"  action="{% url 'user_panel_module:edit-profile' %}"   >
+                        {% csrf_token %}
+                        {% comment %} <input type="text"  name="first_name" />
+                        <input type="text"  name="last_name" /> {% endcomment %}
+                        {{form.first_name.label_tag}}
+                        {{form.first_name}}<br>
+                        {{form.last_name.label_tag}}
+                        {{form.last_name}}<br>
+                        {{form.avatar.label_tag}}
+                        {{form.avatar}}
+
+
+                        <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                        <button type="submit" class="btn btn-info"  >  ویرایش اطلاعات کاربری  </byutton>
+                    </form>
+                </div>
+                {% else %}
+                    <p>برای مشاهده پنل کاربری ابتدا باید ثبت نام کنید </p>
+                {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+
+
+
+
+
+{% comment %} 
+            {% if user.is_authenticated %}
+                <div class="card border-primary mb-3" style="max-width: 18rem;">
+                    <div class="card-header">ویرایش اطلاعات کاربری </div>
+                    <div class="card-body text-primary">
+                        <h5 class="card-title"> {{request.user.username}} </h5>
+                        <form method="post"  action={% url 'user_panel_module:edit-profile' %}   >
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <button type="submit" class="btn btn-info"  >  ویرایش اطلاعات کاربری  </byutton>
+                        </form>
+                    </div>
+                </div>
+            {% endif %} {% endcomment %}
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} 
+                {% if user.is_authenticated %}
+                <h3>ویرایش اطلاعات کاربری </h3>
+
+                <form method='post' action="{% url 'user_panel_module:edit-profile' %}" >
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button class="btn btn-info" type="submit"  >اصلاح اطلاعات</button>
+                </form>
+                {% endif %} {% endcomment %}
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+

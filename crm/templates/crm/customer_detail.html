@@ -1,0 +1,12 @@
+{% extends 'crm/base.html' %}
+{% load static %}
+<!-- {% load custom_filters %}    -->
+
+
+{% block crm_content %}
+
+    <h1>That is custom_detail.html </h1>
+    <h3>{{profile.customer.user.get_full_name}}</h3>
+
+
+{% endblock %}

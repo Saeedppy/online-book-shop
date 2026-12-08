@@ -1,0 +1,73 @@
+/*      Register     ***/
+
+
+body {
+    background-color: lightblue ;
+    color: rgb(26, 1, 49); 
+    
+
+}
+
+.row-height {
+    height: 950px;
+}
+
+
+
+
+.container {
+    position: relative;
+}
+
+.background-image {
+    width: 100%;
+    object-fit: cover;
+    border: 2px solid #000;
+    position: absolute;
+
+}
+
+form {
+    width: 300px;
+    margin: 0 auto;
+}
+
+label {
+    display: block;
+    margin-bottom: .5em;
+    font-weight: bold;
+}
+
+input[type="text"], input[type="password"], input[type="email"]{
+    width: 100%;
+    padding: .5em;
+    margin-bottom: 1em;
+    box-sizing: border-box; /* include padding and border in element's 
+total width */
+}
+
+button[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+    padding: .5em 1em;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background-color: #45A049;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

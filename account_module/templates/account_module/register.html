@@ -1,0 +1,44 @@
+{% extends 'common/base.html' %}
+{% load static %}
+
+{% block title %}ثبت نام {% endblock %}
+
+{% block base_style %}  {% endblock %}
+
+
+{% block custom-header %}
+    <link  type="text/css" rel="stylesheet" href="{% static 'account_module/css/register.css' %}" />
+{% endblock %}
+
+
+{% block navbar %} {% endblock %}
+
+{% block footer %} {% endblock %}
+
+
+{% block content %}
+<section class="position-relative background-image "  style="background-image:url('{% static "blog/img/single-image-about.jpg" %}');height:100%;width:100%;" >
+    <div class="container text-center " >
+        <div  class="row align-items-center row-height" >
+            <div class="col"  >
+                <form method="post" action="{% url 'account_module:register' %}" >
+                    {% csrf_token %}
+                    {{ register_form.as_p }}
+                    <button type="submit" class="btn btn-danger" >ثبت نام</button>
+                </form>
+            </div>
+        </div>
+    </div> 
+</section>
+
+
+
+{% endblock  %}
+
+
+
+
+
+
+
+

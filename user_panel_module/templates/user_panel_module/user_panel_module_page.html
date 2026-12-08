@@ -1,0 +1,100 @@
+{% extends 'common/base.html' %}
+{% load static %}
+
+{% block title %} پنل کاربری {% endblock %}
+
+{% block content %}
+
+
+
+
+
+<div class="container text-center  margin-bottom"  >
+    <div class="row" >
+        <div class="col-4" >
+            {% include 'user_panel_module/includes/user_panel_menu.html' %}
+        </div>
+        <div class="col-8">
+            {% if user.is_authenticated %}
+                <h3>نام کاربری : {{ request.user.username }}</h3>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+{% comment %} <div class="container">
+    <div class="row">
+        <div class="col-10">
+            <h3>نام کاربری شما :</h3>
+            <h3>{{ request.user.username }}</h3>
+            <h3>ایمیل شما :</h3>
+            <h3>{{ request.user.email }}</h3>
+            <h3>خرید های قبلی شما :</h3>
+            <h3></h3>
+            <h3>تغییر رمز عبور</h3>
+            <h3></h3>
+            <h3></h3>
+            <h3></h3>
+        </div>
+    </div>
+</div> {% endcomment %}
+
+
+
+
+
+
+    {% comment %} <div class="container" >
+        <div class="row"  >
+            <h3>حساب کاربری شما :</h3>
+            <h4>{{request.user.username}}</h4>
+            <h3></h3>
+            <h3></h3>
+            <h2>سبد خرید شما :</h2>
+            <div class="col-8">
+                {% if request.user.is_authenticated %}
+                    {% for item in items_context %}
+
+                        <h5> عنوان محصول: {{ item.product.title }}</h5>
+                        <h6>تعداد محصول: {{ item.quantity }}</h6>
+                        <img src="{{ item.product.img.url }}" alt="" >
+                        <hr>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div> {% endcomment %}
+
+
+
+
+    
+    
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,14 @@
+{% extends 'blog/../../../common/templates/common/../../common/templates/common/base.html' %}
+{% load static %}
+
+{% block content %}
+    <form method="post" action="{% url 'blog:articole_update' pk=articole.id %}" >
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success" >آپدیت مقاله</button>
+    </form>
+
+
+
+
+{% endblock %}

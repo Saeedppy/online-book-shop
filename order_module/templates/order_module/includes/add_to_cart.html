@@ -1,0 +1,32 @@
+
+
+<div class="container">
+    <div class="row">
+        <form class="form-control"  method="post" action="{% url 'order_module:add-to-cart' %}"
+                hx-post="{% url 'order_module:add-to-cart' %}"
+                hx-target="#cart_items"
+                hx-swap="outerHTML"
+        >
+            {% csrf_token %}
+            <input type="hidden" name="product_id" value="{{ product.id }}" >
+            <input type="hidden" name="category_slug" value="{{ product.category.slug}}" >
+            <input  class="text-center" type="number" name="quantity" value="1"  min="1" style="width:60px;"  >
+            <button type="submit" class="btn btn-success" >خرید</button>
+        </form>
+    </div>
+</div>
+
+
+
+
+<div  id="cart_items" >
+    {% include 'order_module/cart_snippet.html' with cart=cart cart_item=cart_item %}
+</div>
+
+
+{{cart.calculate_total_price}}
+
+
+
+
+

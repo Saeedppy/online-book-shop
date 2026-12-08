@@ -1,0 +1,68 @@
+{% extends 'common/base.html' %}
+{% block title %}{% endblock %}
+
+
+{% block content %}
+
+
+    <!-- محتوای اصلی -->
+    
+
+<main class="content">
+    <div class="continer margin_body " >
+        <div class="row ">
+            <div class="col-8" >
+                {% for cart in paid_carts %}
+                    <h5>  آیا سبد خرید پرداخت شده؟  {{cart.is_paid}}  </h6>
+                    <h6>  ایجاد شده در تاریخ:    {{cart.created_at}}</h6>
+                    <div class="card text-white bg-info mb-3" style="max-width: 18rem;">
+                        <div class="card-header"> نام مشتری:   {{customer}}</div>
+                        <div class="card-body">
+                            {% for product in product_paid %}
+                               
+                                <h5 class="card-title" >{{product.title}}</h5>
+                                <p class="card-text">{% include 'order_module/includes/download_book.html' with product_paid=product_paid  %}</p>
+
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="alert alert-warning p-5 mb-200" >هنوز کتابی را خریداری نکرده اید </p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</main>
+
+
+
+
+
+
+
+
+{% comment %} <div id="download_book_result">
+    <!-- اول ارور را چک کن، چه سبد خالی باشد چه پر -->
+    {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+    {% elif download_url %}
+        <!-- اگر ارور نبود، چک کن که لینک دانلود وجود دارد -->
+        <p class="text-success">فایل آماده است! لطفاً روی دکمه زیر کلیک کنید:</p>
+        <a href="{{ download_url }}" role="button" class="btn btn-primary">
+            دانلود / مشاهده کتاب
+        </a>
+    {% else %}
+        <!-- اگر ارور نبود و لینک دانلود هم نبود (مثلاً هنوز پردازش نشده) -->
+        <p>در حال پردازش یا خطایی رخ نداده است.</p>
+    {% endif %}
+</div> {% endcomment %}
+
+
+
+
+
+
+{% endblock %}
+

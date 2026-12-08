@@ -1,0 +1,311 @@
+{% extends 'common/base.html' %}
+{% load static %}
+
+{% block content  %}
+
+
+
+
+
+<!-- شروع بخش Carousel -->
+<header id="headerCarousel" class="carousel slide position-relative" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    {% for header in headers %}
+    <div class="carousel-item {% if forloop.first %}active{% endif %}" >
+        <img src="{{ header.image.url }}"
+             class="d-block w-100"
+             alt="{{ header.title }}">
+        <div class="carousel-caption">
+            <h5>{{ header.title }}</h5>
+            <h3>{{ header.advertisement }}</h3>
+        </div>
+    </div>
+    {% empty %}
+      <p>...</p>
+    {% endfor %}
+  </div>
+  <div class="position-absolute start-50 translate-middle search-box " style="top:30%;z-index:10;" >
+        <form  method="get" action="{% url 'blog:search_result' %}"  style="font:14px;">
+          <input
+                class="form-control form-control-lg search-input"
+                type="search"
+                name="search_navbar"
+                placeholder="جستجوی کتاب..."
+                value="{{request.GET.search_navbar}}"
+          >
+          <button type="submit" class="btn search-icon" >🔍</button>
+        </form>
+  </div>
+
+
+
+
+
+
+
+<!--  -->
+<!--  &lt;!&ndash; نشانگرهای اسلایدها (نقاط پایین) &ndash;&gt;-->
+<!--  <div class="carousel-indicators">-->
+<!--    <button type="button" data-bs-target="#headerCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>-->
+<!--    <button type="button" data-bs-target="#headerCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>-->
+<!--    <button type="button" data-bs-target="#headerCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>-->
+<!--  </div>-->
+
+<!--  &lt;!&ndash; آیتم‌های اسلایدر &ndash;&gt;-->
+<!--  <div class="carousel-inner">-->
+<!--    {% if headers %}-->
+<!--      {% for header in headers %}-->
+<!--        &lt;!&ndash; تصویر &ndash;&gt;-->
+<!--        <img src="{{header.image.url}}" class="d-block w-100" alt="اسلاید اول">-->
+<!--        &lt;!&ndash; عنوان و توضیحات (این همان قسمتی است که خواستید) &ndash;&gt;-->
+<!--        <div class="carousel-caption  ">-->
+<!--          <h5  class="text-dark">{{header.title}} </h5>-->
+<!--          <h3 class="text-dark"  >{{header.advertisement}}</h3>-->
+<!--        </div>-->
+<!--        <div class="position-absolute top-25 start-50 translate-middle-x"  >-->
+<!--          <form  method="get" action="{% url 'blog:search_result' %}" >-->
+<!--            <input-->
+<!--                  class="form-control form-control-lg"-->
+<!--                  type="search"-->
+<!--                  placeholder="جستجوی کتاب بر اساس عنوان کتاب،نام نویسنده و عنوان دسته بندی..."-->
+<!--                  value="{{request.GET.search_navbar}}"-->
+<!--            >-->
+<!--            <button type="submit" class="btn btn-info" >🔍</button>-->
+<!--          </form>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--      {% endfor %}-->
+<!--    {% else %}-->
+<!--      <p >...</p>-->
+<!--    {% endif %}-->
+
+
+  <!-- دکمه‌های قبلی و بعدی -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#headerCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">قبلی</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#headerCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">بعدی</span>
+  </button>
+</header>
+
+
+
+
+
+    <section id="limited-offer" class="padding-large"
+      style="background-image: url('../../static/blog/img/banner-image-bg.jpg'); background-size: cover; background-repeat: no-repeat; background-position: center; height: 800px;">
+      <div class="container">
+        <div class="row d-flex align-items-center">
+          <div class="col-md-6 text-center">
+            <div class="image-holder">
+              <img src="{% static 'blog/img/banner-image3.png' %}" class="img-fluid" alt="banner">
+            </div>
+          </div>
+          <div class="col-md-5 offset-md-1 mt-5 mt-md-0 text-center text-md-start">
+            <h2>30% Discount on all items. Hurry Up !!!</h2>
+            <div id="countdown-clock" class="text-dark d-flex align-items-center my-3">
+              <div class="time d-grid pe-3">
+                <span class="days fs-1 fw-normal"></span>
+                <small>Days</small>
+              </div>
+              <span class="fs-1 text-primary">:</span>
+              <div class="time d-grid pe-3 ps-3">
+                <span class="hours fs-1 fw-normal"></span>
+                <small>Hrs</small>
+              </div>
+              <span class="fs-1 text-primary">:</span>
+              <div class="time d-grid pe-3 ps-3">
+                <span class="minutes fs-1 fw-normal"></span>
+                <small>Min</small>
+              </div>
+              <span class="fs-1 text-primary">:</span>
+              <div class="time d-grid ps-3">
+                <span class="seconds fs-1 fw-normal"></span>
+                <small>Sec</small>
+              </div>
+            </div>
+            <a href="index.html" class="btn mt-3">Shop Collection</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+    <section id="categories" class="padding-large pt-0 "  >
+      <div class="container">
+        <div class="section-title overflow-hidden mb-4">
+          <h3 class="d-flex align-items-center p-5 ">دسته بندی ها</h3>
+        </div>
+        <div class="row">
+        {% if categories %}
+            {% for category in categories %}
+          <div class="col-md-4">
+            <div class="card mb-4 border-0 rounded-3 position-relative">
+              <a  >
+                <img src="{{ category.image.url }}" class="img-fluid rounded-3 category-img" alt="cart item" >
+                <h6 class=" position-absolute bottom-0 bg-primary m-4 py-2 px-3 rounded-3 top-50 start-51 translate-middle-x "   ><a  href="{% url 'product_module:product_list'  category_slug=category.slug %}"
+                    class="text-white">{{ category.name }}</a></h6>
+              </a>
+            </div>
+          </div>
+            {% endfor %}
+        {% endif %}
+        </div>
+
+        <nav aria-label="Page navigation example">
+            <ul class="pagination">
+                {% if page_obj.has_previous %}
+                <li class="page-item" >
+                    <a class="page-link" href="?page=1" >صفحه اول</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                        <span class="sr-only">قبلی</span>
+                    </a>
+                </li>
+                {% endif %}
+                    {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                        <li class="page-item"><a class="page-link" href="?page=1"><strong>{{num}} </strong></a></li>
+                    {% else %}
+                        <li class="page-item"><a class="page-link" href="?page={{num}}"><strong>{{num}}</strong></a></li>
+                    {% endif %}
+                {% endfor %}
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{page_obj.next_page_number}}" aria-label="Next">
+                            <span aria-hidden="true">&raquo;</span>
+                            <span class="sr-only">بعدی</span>
+                        </a>
+                    </li>
+                    <li class="page-item" >
+                        <a class="page-link" href="?page={{page_obj.paginator.num_pages}}" >صفحه آخر </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+
+
+    </section>
+
+        
+
+
+
+
+    <section id="latest-posts" class="padding-large">
+      <div class="container">
+        <div class="section-title d-md-flex justify-content-between align-items-center mb-4">
+          <h3 class="d-flex align-items-center p-5"> آخرین مقالات</h3>
+          <a href="{% url 'weblog:weblog' %}" class="btn">مشاهده تمام مقالات</a>
+        </div>
+        <div class="row">
+          {% for article in last_articles %}
+            <div class="col-md-3 posts mb-4">
+              <img src="{{article.image.url}}" alt="post image" class="img-fluid rounded-3">
+
+              <h4 class="card-title mb-2 text-capitalize text-dark"><a class="text-decoration-none"  href="{% url 'weblog:article_detail' slug=article.slug %}">{{article.title}}</a></h4>
+              <p class="mb-2">{{article.description|truncatewords:40}} <span>...</span>
+              </p>
+              <small >{{article.date_added}}</small>
+            </div>
+            
+          {% endfor %}
+          
+        </div>
+      </div>
+    </section>
+
+    <section id="instagram">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h3>اینستاگرام</h3>
+        </div>
+        <div class="row">
+          <div class="col-md-2">
+            <figure class="instagram-item position-relative rounded-3">
+              <a href="https://templatesjungle.com/" class="image-link position-relative">
+                <div class="icon-overlay position-absolute d-flex justify-content-center">
+                  <svg class="instagram">
+                    <use xlink:href="#instagram"></use>
+                  </svg>
+                </div>
+                <img src="{% static 'blog/img/insta-item1.jpg' %}" alt="instagram" class="img-fluid rounded-3 insta-image">
+              </a>
+            </figure>
+          </div>
+          <div class="col-md-2">
+            <figure class="instagram-item position-relative rounded-3">
+              <a href="https://templatesjungle.com/" class="image-link position-relative">
+                <div class="icon-overlay position-absolute d-flex justify-content-center">
+                  <svg class="instagram">
+                    <use xlink:href="#instagram"></use>
+                  </svg>
+                </div>
+                <img src="{% static 'blog/img/insta-item2.jpg' %}" alt="instagram" class="img-fluid rounded-3 insta-image">
+              </a>
+            </figure>
+          </div>
+          <div class="col-md-2">
+            <figure class="instagram-item position-relative rounded-3">
+              <a href="https://templatesjungle.com/" class="image-link position-relative">
+                <div class="icon-overlay position-absolute d-flex justify-content-center">
+                  <svg class="instagram">
+                    <use xlink:href="#instagram"></use>
+                  </svg>
+                </div>
+                <img src="{% static 'blog/img/insta-item3.jpg' %}" alt="instagram" class="img-fluid rounded-3 insta-image">
+              </a>
+            </figure>
+          </div>
+          <div class="col-md-2">
+            <figure class="instagram-item position-relative rounded-3">
+              <a href="https://templatesjungle.com/" class="image-link position-relative">
+                <div class="icon-overlay position-absolute d-flex justify-content-center">
+                  <svg class="instagram">
+                    <use xlink:href="#instagram"></use>
+                  </svg>
+                </div>
+                <img src="{% static 'blog/img/insta-item4.jpg' %}" alt="instagram" class="img-fluid rounded-3 insta-image">
+              </a>
+            </figure>
+          </div>
+          <div class="col-md-2">
+            <figure class="instagram-item position-relative rounded-3">
+              <a href="https://templatesjungle.com/" class="image-link position-relative">
+                <div class="icon-overlay position-absolute d-flex justify-content-center">
+                  <svg class="instagram">
+                    <use xlink:href="#instagram"></use>
+                  </svg>
+                </div>
+                <img src="{% static 'blog/img/insta-item5.jpg' %}" alt="instagram" class="img-fluid rounded-3 insta-image">
+              </a>
+            </figure>
+          </div>
+          <div class="col-md-2">
+            <figure class="instagram-item position-relative rounded-3">
+              <a href="https://templatesjungle.com/" class="image-link position-relative">
+                <div class="icon-overlay position-absolute d-flex justify-content-center">
+                  <svg class="instagram">
+                    <use xlink:href="#instagram"></use>
+                  </svg>
+                </div>
+                <img src="{% static 'blog/img/insta-item6.jpg' %}" alt="instagram" class="img-fluid rounded-3 insta-image">
+              </a>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+{% endblock %}
+
+

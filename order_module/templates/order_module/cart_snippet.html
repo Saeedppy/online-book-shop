@@ -1,0 +1,138 @@
+
+<button class="btn card-title btn-info" type="button"  data-bs-toggle="collapse" data-bs-target="#collapseExample2" aria-expanded="false" aria-controls="collapseExample2">
+    جزيیات سبد خرید شما
+</button>
+<div class="collapse" id="collapseExample2">
+    {% if items_context %}
+        {% for item in items_context %}
+            {% if item %}
+                <div class="cart-items">
+                    <div class="cart-title">
+                        <h3>{{ item.product.title }}-{{ item.quantity }}</h3>
+                        <p>{{item.get_total_price}}</p>
+                    
+                        
+                        
+                    </div>
+                </div>
+                <form  hx-post="{% url 'order_module:remove-from-cart' %}"
+                      hx-swap="outerHTML"
+                      hx-trigger="submit"
+                >
+                    {% csrf_token %}
+                    <input type="hidden" name="item_id" value="{{ item.id }}">
+                    <button type="submit" class="btn btn-danger">حذف محصول</button>
+                </form>
+
+            {% else %}
+                <h3>سبد خرید شما خالی است</h3>
+            {% endif %}
+        {% endfor %}
+                    # اینجا یه دکمه میذارم که با زدنش گزینه های واسه پرداخت و عملیات پرداخت انجام بشه
+        <a class="btn btn-outline-info" role="button" href="{% url 'order_module:request_payment' %}">پرداخت</button>
+        <a href="{% url 'order_module:order'  %}" class="btn btn-success"   >   مشاهده کتاب های پرداخت شده   </a>
+    {% endif %}
+</div>
+        <p>{{cart_context.calculate_total_price}}   : جمع مبلغ کل </p>
+
+
+
+
+
+
+
+
+
+
+{#    <h3>is_paid = {{ cart_context.customer.user }}</h3>#}
+{##}
+{#{%  if cart_context %}#}
+{#    <h3>{{ cart_context }}</h3>#}
+{#{% endif %}#}
+{##}
+{#{% if items_context %}#}
+{#    {% for item in items_context %}#}
+{#        <h3>{{ item.product.title }} -- {{ item.quantity }}</h3>#}
+{#    {% endfor %}#}
+{#{% endif %}#}
+
+
+
+
+{##}
+{#{% if cart_context %}#}
+{#        {%  for item in cart_context %}#}
+{#            <h3>{{ item.created_at }}</h3>#}
+{#        {% endfor %}#}
+{#{% endif %}#}
+
+{#{%for item in cart.items.all %}#}
+{#    {{ item.product.title }}-{{ item.quantity }}#}
+{#    {{ item }}-{{ cart_item }}#}
+{#{% endfor %}#}
+
+
+
+{#{% if cart_context %}#}
+{#    {% for cart in cart_context %}#}
+{#        {{ cart.customer.user }}#}
+{#    {% endfor  %}#}
+{#{% endif %}#}
+{##}
+{#{% if items_context %}#}
+{#    {% for item in items_context %}#}
+{#        <h3>{{ item.product.title }} ---- {{ item.quantity }}</h3>#}
+{#    {% endfor %}#}
+{#{% endif %}#}
+{##}
+
+
+
+{#<div class="cart-items">#}
+{#    <div class="cart-item">#}
+{#        <div class="cart-item-img">#}
+{#            <div class="img" style="background-img: url('{{ object.img.url }}');"></div>#}
+{#            <div class="cart-item-title"></div>#}
+{#            <div class="cart-item-price"></div>#}
+{#            <div class="cart-item-quantity"></div>#}
+{#            <div class="cart-item-remove"></div>#}
+{#            <div class="cart-item-delete"></div>#}
+{#        </div>#}
+{#    </div>#}
+{#</div>#}
+{##}
+
+
+
+
+
+
+
+
+
+
+
+
+{##}
+{#{% if cart_item %}#}
+{#    <ul>#}
+{#        {{ cart_item.product.title }}-{{ cart_item.quantity }}#}
+{#            <li>#}
+
+{#            <h1>{{ item.product.title }}-{{ item.quantity }}</h1>#}
+{#            <form method="post" action="{% url 'blog:remove-from-cart' %}"#}
+{#                  hx-post="{% url 'blog:remove-from-cart' %}"#}
+{#                  hx-target="#cart_items"#}
+{#                  hx-swap="outerHTML"#}
+{#            >#}
+{#                {% csrf_token %}#}
+{#                <input type="hidden" name="item_id" value="{{ item.id }}" >#}
+{#                <input type="hidden" name="category_slug" value="{{ product.category.slug }}" >#}
+{#                <button type="submit" class="btn btn-danger" >حذف از سبد خرید</button>#}
+{#            </form>#}
+{#            </li>#}
+{##}
+{##}
+{#    </ul>#}
+
+{#{% endif %}#}

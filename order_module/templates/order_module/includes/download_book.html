@@ -1,0 +1,165 @@
+{##}
+{#<form enctype="multipart/form-data"#}
+{#    hx-post="{% url 'order_module:download_book' %}"#}
+{#    hx-target="#download_book"#}
+{#    hx-swap="innerHTML"#}
+{#>#}
+{#    {%  csrf_token %}#}
+{##}
+{#    <input type="hidden" name="cart_id" value="{{cart.id}}" >#}
+{#    <input type="hidden" name="product_slug" value="{{ product.slug }}" >#}
+{#    <input type="hidden" name="product_id" value="{{ product.id }}" >#}
+{#    <button type="submit" class="btn btn-success" >دریافت فایل کتاب</button>#}
+{##}
+{#</form>#}
+{##}
+{##}
+{##}
+{##}
+{##}
+{#<div id="download_book" class="collapse " >#}
+{#    <div class="card card-body">#}
+{#        {% if cart_item  %}#}
+{#            {% if cart.is_paid %}#}
+{#                <a href="{% url 'order_module:pdf_book' product_slug %}" role="button" class="btn btn-primary" >دانلود کتاب </a>#}
+{#            {% endif %}#}
+{#        {% endif %}#}
+{#    </div>#}
+{#</div>#}
+{##}
+
+
+<!-- order_module/includes/download_book.html -->
+
+
+
+
+
+
+
+<form  enctype="multipart/form-data" method="post"
+    hx-post="{% url 'order_module:check_and_get_book' product_slug=product.slug %}"
+    hx-target="#download_book_result"
+    hx-swap="innerHTML"
+    hx-indicator="#loading-spinner"
+>
+
+    {% csrf_token %}
+    {# نیازی به hidden inputs برای product_id نیست چون در URL ویو پاس داده می‌شود #}
+    
+    <button type="submit" class="btn btn-success" id="btn-download">
+       {{product.title}}    :دریافت فایل کتاب 
+    </button>
+
+</form>
+
+
+
+<div id="download_book_result" >
+    {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+    {% elif download_url %}
+        <h4>{{product.title}}</h4>
+        <a href="{{download_url}}" >دانلود کتاب </a>
+    {% endif %}
+</div>
+<!-- اسپینر لودینگ برای زیبایی -->
+<div id="loading-spinner" class="htmx-indicator d-none">
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} <div id="download_book_result">
+    <!-- اول ارور را چک کن، چه سبد خالی باشد چه پر -->
+    {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+    {% elif download_url %}
+        <!-- اگر ارور نبود، چک کن که لینک دانلود وجود دارد -->
+        <p class="text-success">فایل آماده است! لطفاً روی دکمه زیر کلیک کنید:</p>
+        <a href="{{ download_url }}" role="button" class="btn btn-primary">
+            دانلود / مشاهده کتاب
+        </a>
+    {% else %}
+        <!-- اگر ارور نبود و لینک دانلود هم نبود (مثلاً هنوز پردازش نشده) -->
+        <p>در حال پردازش یا خطایی رخ نداده است.</p>
+    {% endif %}
+</div> {% endcomment %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% if items_context %}
+    {% for item in items_context %}
+        <div id="download_book_result" >
+            
+                {% if download_url %} 
+                    <p class="text-success">فایل آماده است! لطفاً روی دکمه زیر کلیک کنید:</p>
+                    <a href="{{ download_url }}"  role="button" class="btn btn-primary">
+                        دانلود / مشاهده کتاب
+                    </a>
+
+                    {{download_url}}
+                {% endif %}
+        
+        </div>
+    {% endfor %}
+{% endif %} {% endcomment %}
+
+
+
+
+
+
+
+
+{% comment %} <div id="download_book_result" >
+    {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+    {% elif download_url %}
+        <p class="text-success">فایل آماده است! لطفاً روی دکمه زیر کلیک کنید:</p>
+        <a href="{{ download_url }}" target="_blank" role="button" class="btn btn-primary">
+            دانلود / مشاهده کتاب
+        </a>
+    {% endif %}
+</div> {% endcomment %}
+
+
+
+
+

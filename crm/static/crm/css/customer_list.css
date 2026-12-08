@@ -1,0 +1,69 @@
+
+/*   css برای سرچ و فیلتر ها */
+
+.wid {
+    margin-bottom: 10rem;
+
+}
+
+.card{
+    width: 150rem;
+    background-color: #e6f5f2;
+    margin-top: 6rem;
+
+}
+
+.button-color {
+    color: #4a16db;
+    background-color: #87de8b;
+}
+
+
+
+.filter-box{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-box label{
+    white-space: nowrap;
+}
+
+/* css برای نمایچ نتیجه لیست مشتری ها */
+
+/*  استایل برای نمایش تگ مشتری ها    */
+
+.tag {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: white;
+    padding: 4px 8px;
+    margin: 2px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.tag:hover {
+    background-color: #45a049;
+}
+
+.no-tags {
+    color: #999;
+    font-style: italic;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

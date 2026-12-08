@@ -1,0 +1,35 @@
+{% extends 'common/base.html' %}
+{% load static %}
+{% block title %}ورود  {% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block base_style %}  {% endblock %}
+
+
+{% block custom-header %}
+    <link  type="text/css" rel="stylesheet" href="{% static 'account_module/css/register.css' %}" />
+{% endblock %}
+
+
+
+
+
+
+{% block content %}
+<section class="position-relative background-image "  style="background-image:url('{% static "blog/img/single-image-about.jpg" %}');height:100%;width:100%;" >
+    <div class="container text-center " >
+        <div  class="row align-items-center row-height" >
+            <div class="col"  >
+                <form method="post" action="{% url 'account_module:login' %}" >
+                    {% csrf_token %}
+                    {{ login_form.as_p }}
+                    <button type="submit" class="btn btn-danger" >ورود</button><br><br>
+                    <a href="{% url 'account_module:forget_pass' %}" >فراموشی رمز عبور</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock  %}

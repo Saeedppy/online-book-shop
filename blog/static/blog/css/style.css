@@ -1,0 +1,315 @@
+
+html, body {
+  padding: 0;
+  margin: 0;
+  height: 100%;
+
+
+}
+
+
+
+
+a {
+  text-decoration: none;
+}
+
+.margin-bottom {
+  margin-bottom:300px;
+  margin-top:150px;
+}
+
+
+
+
+
+
+
+/*     Home.html       */
+
+.category-img {
+  max-height: 200px;
+  max-width: 320px;
+  width: 310px !important;
+  height: 170px !important;
+
+}
+
+
+.width-row {
+  width: 1000px;
+}
+
+
+
+/*       Register    */
+
+
+
+
+
+
+
+
+/* 4.1 Navbar  
+/*----------------------------------------------*/
+.site-header {
+  width: 100%;
+  z-index: 10;
+  transition: background 0.3s ease-out;
+}
+
+
+
+.navbar-nav .nav-item a.nav-link {
+  font-size: 0.7619em;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color:#faefec;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+
+}
+
+.navbar-nav .nav-item a.nav-link:active,
+.navbar-nav .nav-item a.nav-link:focus, 
+.navbar-nav .nav-item a.nav-link:hover {
+  color:rgb(5, 255, 255) !important;
+}
+
+.modal {
+  --bs-modal-zindex: 99999;
+}
+.modal-dialog {
+  max-width: 800px;
+  margin: auto;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+} 
+.dropdown-menu{
+  --bs-dropdown-link-active-color: var(--primary-color);
+  --bs-dropdown-link-active-bg: #F5F5F5;
+  --bs-dropdown-zindex: 99999;
+}
+.dropdown-item.active, .dropdown-item:active {
+  color: var(--bs-dropdown-link-active-color);
+  text-decoration: none;
+}
+.cart-dropdown .dropdown-menu,
+.wishlist-dropdown .dropdown-menu{
+  min-width: 21rem;
+  
+}
+.cart-dropdown.dropdown a::after,
+.wishlist-dropdown.dropdown a::after{
+  display: flex;
+} 
+
+@media only screen and (max-width: 500px) {
+  .cart-dropdown .dropdown-menu,
+  .wishlist-dropdown .dropdown-menu{
+    min-width: fit-content;
+  }
+}
+
+.text-rtl {
+  text-align:right;
+}
+
+
+.mb-200 {
+  margin-bottom :200px;
+}
+
+.mb-400 {
+  margin-bottom:400px;
+}
+
+
+
+/*      ----    **/
+
+
+/*------------ Offcanvas -------------- */
+#header-nav .navbar-toggler:focus {
+  box-shadow: none;
+}
+#header-nav .offcanvas {
+  transition: 0.5s ease-in-out;
+}
+#header-nav .offcanvas.show {
+  z-index: 99999;
+}
+#header-nav .offcanvas-end {
+  width: 500px;
+}
+
+
+
+
+/** Shadow my Navbar **/
+
+
+.navbar {
+  box-shadow: 10px 20px 30px rgba(0, 0, 0, 0.4);
+}
+
+
+/*    Nav Icons     */
+
+
+.navbar-dark .navbar-nav .nav-link {
+  color: #FFFFFF;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+
+
+
+
+
+
+
+/*             Background Category          */
+
+
+.background-category {
+  background-size: cover; 
+  background-repeat: no-repeat; 
+  background-position: center; 
+  height: auto;
+  min-height: 40rem;
+  padding: 8rem 0 !important;
+  
+}
+
+
+/*     Background Category By Id    */ 
+
+
+
+
+
+/**      Footer   **/
+
+/* 4.9 Footer
+/*----------------------------------------------*/
+#footer {
+  background-color: #0d6efd;
+  color: white;
+  padding: 15px;
+  margin: 0 !important;
+ 
+  bottom: 2rem;
+  width: 100%;
+
+
+}
+
+
+#footer .menu-list .menu-item a{
+  font-size: 0.7619em;
+  font-weight: 300;
+  letter-spacing: 0.09em;
+  color: var(--black-color);
+}
+#footer .menu-list .menu-item a:hover{
+  color:rgb(5, 255, 255);
+}
+.social-links svg {
+  width: 20px;
+  height: 20px;
+  transition: 0.3s ease-in-out;
+  color: var(--light-gray-color);
+}
+.social-links svg:hover {
+  color: var(--primary-color);
+}
+.social-links li {
+  padding-right: 30px;
+}
+
+
+/*       After Footer      */
+
+
+.after-footer {
+  background-color: #0a51bc;
+  color: white;
+  margin: 0 !important;
+  padding: 15px;
+  
+  bottom: 0;
+  width: 100%;
+}
+
+.footer p {
+  margin-bottom: 0;
+}
+
+
+
+
+
+
+/*        */ 
+
+
+.text-decoration-underline {
+  color: white;
+}
+
+
+.text-decoration-underline:hover {
+  color:rgb(5, 255, 255);
+}
+
+/*      Order_detail        */
+
+
+.margin_body {
+  margin: 130px !important;
+}
+
+
+/** search result     **/
+
+.alert-warning{
+  align-items:center !important;
+}
+
+.search-box {
+    max-width: 500px;
+    margin: auto;
+}
+
+.search-input {
+    height: 55px;
+    border-radius: 50px;
+    border: none;
+    padding-right: 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.15);
+    transition: .3s;
+}
+
+
+.search-input:focus {
+    box-shadow: 0 0 0 4px rgba(13,110,253,.2);
+}
+
+
+
+
+.search-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 1.2rem;
+}
+

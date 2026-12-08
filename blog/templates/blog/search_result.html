@@ -1,0 +1,98 @@
+{%extends 'common/base.html' %}
+
+{% block title %}جستجوی کلمه {{search_navbar}}{% endblock %}
+
+{% block content %}
+
+
+
+<section class="container text-center list-marg mb-400" >
+        <div class="row row-cols-1 row-cols-md-3 g-4 product-list">
+            {% if search_result %}
+                {% for product in search_result %}
+
+                     <div class="col col-lg-3 " >
+                        <div class="card h-100">
+                            <img class="card-img-top w-full rounded-medium inline-block" src="{{ product.image.url }}" width="240" height="240" style="object-fit: contain;" alt="#" >
+                            <div class="card-body" >
+                                <h5 class="card-title">{{ product.title }}</h5>
+                                <button class="btn card-title btn-info " type="button"  data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                                    توضیحات
+                                </button>
+                                <div class="collapse" id="collapseExample">
+                                    <p class="card card-text">
+                                        {{product.description}}
+                                    </p>
+                                    <small>{{ product.author }}-{{ product.published_date }}</small>
+
+                                </div>
+                                <div> {% include 'order_module/includes/add_to_cart.html' with products=products  %} </div>
+
+    
+                                {#                <h2>سفارش شما </h2>#}
+    {#            <a href="{% url 'blog:book_detail' slug=product.slug %}" > جزيیات کتاب </a>#}
+
+                            </div>
+                        </div>
+                    </div>   
+                {% endfor %}
+            {% else %}
+                <P class="alert alert-warning p-5 m-5 "  >کتابی در این دسته بندی وجود ندارد</p>
+            {% endif %}
+        </div>
+
+
+
+        <nav aria-label="Page navigation example">
+            <ul class="pagination">
+                {% if page_obj.has_previous %}
+                <li class="page-item" >
+                    <a class="page-link" href="?page=1" >صفحه اول</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                        <span class="sr-only">قبلی</span>
+                    </a>
+                </li>
+                {% endif %}
+                    {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                        <li class="page-item"><a class="page-link" href="?page=1"><strong>{{num}} </strong></a></li>
+                    {% else %}
+                        <li class="page-item"><a class="page-link" href="?page={{num}}"><strong>{{num}}</strong></a></li>
+                    {% endif %}
+                {% endfor %}
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{page_obj.next_page_number}}" aria-label="Next">
+                            <span aria-hidden="true">&raquo;</span>
+                            <span class="sr-only">بعدی</span>
+                        </a>
+                    </li>
+                    <li class="page-item" >
+                        <a class="page-link" href="?page={{page_obj.paginator.num_pages}}" >صفحه آخر </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+    
+</section>
+
+
+
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+

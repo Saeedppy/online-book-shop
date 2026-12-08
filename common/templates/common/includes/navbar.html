@@ -1,0 +1,123 @@
+{% load static %}
+
+{% block base_style %} {% endblock %}
+
+
+
+
+
+<nav class="navbar navbar-expand-lg  navbar-dark bg-primary py-4 py-lg-5 shadow-sm sticky-top ">
+    <div class="container ">
+        <a class="navbar-brand fw-bold fs-4  " href="#"> 
+          <img src="{% static 'blog/img/banner-image3.png' %}" width="30" height="30" alt="">
+          فروشگاه کتاب آنلاین ایرانیا
+        </a>
+        <button class="navbar-toggler  " type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarContent" >
+            <ul class="navbar-nav ms-auto gap-3 fs-6 d-flex align-items-center " >
+                <li class="nav-item mt-5 mt-lg-0">
+                    <a class="{% if request.resolver_match.url_name == 'blog:home' %}active{%endif%} nav-link" href="{% url 'blog:home' %}" ><i class="bi bi-house-door-fill me-2"></i> خانه </a>
+                </li>
+                <li class="nav-item dropdown  ">
+                  <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                   <i class="bi bi-grid-fill"></i> دسته بندی محصولات 
+                  </a>
+                  <div class="dropdown-menu bg-info ">
+                    {% if category_context %}
+                      {% comment %} {% for category in categories %} {% endcomment %}
+                      {% for category_name in category_context %}
+                        <a class="dropdown-item text-rtl" href="{% url 'product_module:product_list'  category_slug=category_name.slug  %}"   >
+                          {{category_name.name}} 
+                        </a>
+                      {% endfor %}
+                    {% else %}
+                      <p class="alert alert-warning" >محصولی وجود ندارد</p>
+                    {% endif %}
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="#">...</a>
+                  </div>
+                </li>
+
+                <li class="nav-item " >
+                  <a class="nav-link" href="{% url 'blog:store' %}"> <i class="bi bi-bookmarks-fill"></i>فروشگاه</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link " href="{% url 'weblog:weblog' %}" ><i class="bi bi-journal-text"></i> وبلاگ </a>
+                </li>
+                <li class="nav-item">
+                  <a class=" nav-link  " href="{% url 'blog:about-us' %}" > <i class="bi bi-info-circle-fill"></i> درباره ما</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'contact_module:contact-us' %}" > <i class="bi bi-chat-dots-fill"></i> ارتباط با ما   </a>
+                </li>
+                {% if user.is_authenticated %}
+                  <li class="nav-item">
+                      <a class="nav-link" href="{% url 'account_module:logout' %}" > <i class="bi-box-arrow-right me-2"></i> خروج </a>
+                  </li>
+                {% else %}
+                  <li class="nav-item">
+                      <a class="nav-link" href="{% url  'account_module:login' %}" ><i class="bi-box-arrow-in-right me-2"></i> ورود </a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link" href="{% url 'account_module:register' %}" ><i class="bi-person-plus-fill me-2"></i> ثبت نام </a>
+                  </li>
+                {% endif %}
+
+                {% if user.is_authenticated %}
+
+                <!--  دراپ دوون برای پرداخت و سبد خرید و...        -->
+                  <li class="nav-item">
+                      <a class="nav-link" href="{% url 'user_panel_module:user-panel' %}" > <i class="bi bi-speedometer2"></i>پنل کاربری </a>
+                  </li>
+                {% endif %}
+                
+            </ul>
+            
+            <form action="{% url 'blog:search_result' %}" method="get">
+                <div class="input-group">
+                    <input
+                        type="search"
+                        name="search_navbar"
+                        class="form-control"
+                        placeholder="جستجو..."
+                        value="{{ request.GET.search_navbar }}">
+
+                    <button class="btn btn-info" type="submit">
+                        🔍
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</nav>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,55 @@
+{% extends 'common/base.html' %}
+{% load static %}   
+
+
+{% block content %}
+
+
+
+
+<div class="container text-center" >
+    <div class="row  " >
+        {% for article in articles %}
+            <div class="col-3 card m-2" style="width: 18rem;" >
+                <img src="{{article.image.url}}" class="card-img-top m-b-2" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title m-b-2"> {{article.title}}</h5>
+                    <p class="card-text"> {{article.description|truncatewords:20}} </p>
+                    <p><small> {{article.date_added}} </small></p>
+                    <a href="{% url 'weblog:article_detail' slug=article.slug %}" class="btn btn-primary">صفحه جزییات مقاله </a>
+                    
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% endblock %}
+
+
+
+
+
+
